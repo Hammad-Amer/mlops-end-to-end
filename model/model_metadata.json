@@ -1,0 +1,8 @@
+{
+  "version": 5,
+  "accuracy": 0.9762,
+  "hit_threshold": true,
+  "threshold": 0.8,
+  "trigger_reason": "new data volume threshold (200 records)",
+  "model_path": "C:\\Users\\hamma\\Desktop\\MLOPS\\PROJECTTT\\course-project-Hammad-Amer\\model\\model_v5.pkl"
+}
