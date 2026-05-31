@@ -23,8 +23,32 @@ jobs:
       - name: Run tests
         run: pytest tests/ -v
 
-  build-push:
+  accuracy-gate:
     needs: lint-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Check model accuracy >= 0.80
+        run: |
+          python - <<'EOF'
+          import json, sys
+          with open("model/model_metadata.json") as f:
+              meta = json.load(f)
+          acc = meta["accuracy"]
+          print(f"Model accuracy: {acc:.4f}")
+          if acc < 0.80:
+              print(f"FAIL: accuracy {acc:.4f} is below 0.80 threshold — blocking deployment.")
+              sys.exit(1)
+          print("PASS: accuracy meets threshold.")
+          EOF
+
+  build-push:
+    needs: [lint-test, accuracy-gate]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
