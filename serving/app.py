@@ -28,6 +28,7 @@ app = FastAPI(title="MLOps Model Server")
 # Request / response schemas
 # ---------------------------------------------------------------------------
 
+
 class PredictRequest(BaseModel):
     features: list[float]
 
