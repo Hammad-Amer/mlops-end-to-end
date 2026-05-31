@@ -21,7 +21,10 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-from drift_detector import DriftDetector
+try:
+    from ingestion.drift_detector import DriftDetector
+except ImportError:
+    from drift_detector import DriftDetector
 
 # ---------------------------------------------------------------------------
 # Config (override via environment variables)

@@ -1,0 +1,4 @@
+[flake8]
+max-line-length = 120
+exclude = __pycache__, .git, data, .venv, venv
+extend-ignore = E402, W503, W504
