@@ -20,3 +20,10 @@ data/
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Project planning / assignment files (not part of submission code)
+TASKS.md
+Mlops_project.pdf
+*.mp4
+*.mov
+*.avi

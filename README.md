@@ -7,6 +7,14 @@
 
 ---
 
+## Video Demo
+
+[Watch the full system demo on Google Drive](https://drive.google.com/file/d/1S7NeVeNS2Q-Md0CocdJulGwNF_IVz4SY/view?usp=sharing)
+
+The video covers: live data ingestion, auto-retraining trigger, Grafana dashboard with live metrics, Slack alerts firing, and a passing GitHub Actions CI/CD run.
+
+---
+
 ## Overview
 
 A production-grade MLOps pipeline that continuously ingests live data, trains and versions ML models, serves predictions via a REST API deployed on AWS EC2, and monitors everything with Prometheus, Grafana, and Slack alerting — all wired together with a GitHub Actions CI/CD pipeline.
