@@ -64,5 +64,9 @@ jobs:
               --restart unless-stopped \
               -p 8000:8000 \
               ${{ secrets.DOCKER_USERNAME }}/mlops-model:latest
-            sleep 3
-            curl -sf http://localhost:8000/health
+            for i in $(seq 1 10); do
+              sleep 3
+              curl -sf http://localhost:8000/health && echo "Health check passed" && exit 0
+              echo "Waiting for container... attempt $i"
+            done
+            echo "Health check failed after 30s" && exit 1
